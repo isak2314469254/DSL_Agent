@@ -4,27 +4,18 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * 用于存储已有的数据
+ * 负责保存与用户会话相关的业务数据
+ * FSM 状态不放在这里，Manager 内部管理
  */
 public class Context {
-    // 当前FSM状态
-    private State currentState;
+
+    // 构造器，此处默认城市为北京
+    public Context() {
+        parameters.put("city", "北京");
+    }
 
     // 之前输入的意图相关参数
     private Map<String, String> parameters = new HashMap<>();
-
-    // 构造器
-    public Context(State initialState) {
-        this.currentState = initialState;
-    }
-
-    // 状态相关
-    public State getCurrentState() {
-        return currentState;
-    }
-    public void setCurrentState(State currentState) {
-        this.currentState = currentState;
-    }
 
     // 参数相关
     public Map<String, String> getParameters() {

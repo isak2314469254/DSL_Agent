@@ -12,13 +12,14 @@ public class stubFSM_TEST {
     @Test
     public void FSMtest() {
         Manager fsm = new Manager();
+
         fsm.register(State.START, new stubSTATEHandler("START->OK!"));
         fsm.register(State.FETCH_WEATHER, new stubSTATEHandler("FETCH_WEATHER->OK!"));
         fsm.register(State.FETCH_NEWS, new stubSTATEHandler("FETCH_NEWS->OK!"));
 
         // 从START开始处理一个天气意图
         IntentResult intent = new IntentResult("ASK_WEATHER");
-        Context context = new Context(State.START);
+        Context context = new Context();
         String reply = fsm.handle(intent, context);
 
         assertEquals("START->OK!", reply);
