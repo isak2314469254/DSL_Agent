@@ -20,9 +20,10 @@ public class Manager {
 
     public Manager(){
         this.currentState = State.START;
-        handlers.put(State.START, new STARTHandler());
-        handlers.put(State.FETCH_WEATHER, new WeatherHandler());
-        handlers.put(State.ERROR, (intent, context) -> "系统状态异常");
+        // 不再进行硬编码，这一块交给DSL
+//        handlers.put(State.START, new STARTHandler());
+//        handlers.put(State.FETCH_WEATHER, new WeatherHandler());
+//        handlers.put(State.ERROR, (intent, context) -> "系统状态异常");
     }
 
     // 用于注入测试桩

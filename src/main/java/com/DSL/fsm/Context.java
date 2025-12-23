@@ -14,7 +14,7 @@ public class Context {
         parameters.put("city", "北京");
     }
 
-    // 之前输入的意图相关参数
+    // 之前输入的意图相关参数,不是指本次的
     private Map<String, String> parameters = new HashMap<>();
 
     // 参数相关

@@ -5,13 +5,34 @@ import com.DSL.nlu.IntentResult;
 import com.DSL.service.APIWetherService;
 import com.DSL.service.WeatherService;
 
+import java.util.HashMap;
+import java.util.Map;
+
 public class WeatherHandler implements STATEHandler{
+
+
+    // 之后可以扩充变量，包括日期之类的
+    private final Map<String,String> defaultParams;
+    // 构造器
+    public WeatherHandler(Map<String,String> defaultParams) {
+        this.defaultParams = new HashMap<>(defaultParams);
+
+    }
+    public Map<String,String> getDefaultParams(){
+        return defaultParams;
+    }
 
     @Override
     public String handle(IntentResult intentResult, Context context) {
-        String city = intentResult.getParameter("city");
+        // 复制默认参数
+        Map<String,String> params = new HashMap<>(defaultParams);
+        String city = params.get("city");
+        // 覆盖用户提供的参数
+        if (intentResult.getParameter("city") != null) {
+            city = intentResult.getParameter("city");
+        }
         // TODO 调用天气API
-        // TODO context利用上
+        // TODO context利用上，记得默认和覆盖
         WeatherService weatherService = new APIWetherService();
         String weather = weatherService.fetchWeather(city);
         String result = "今天" + city + "天气是" + weather;

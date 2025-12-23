@@ -1,0 +1,11 @@
+# 天气业务
+- intent: ASK_WEATHER
+  action: FETCH_WEATHER
+  default_params:
+    city: 北京
+
+# 新闻业务
+- intent: ASK_NEWS
+  action: FETCH_NEWS
+  default_params:
+    category: 时政
