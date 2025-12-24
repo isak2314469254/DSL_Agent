@@ -27,15 +27,19 @@ public class WeatherHandler implements STATEHandler{
         // 复制默认参数
         Map<String,String> params = new HashMap<>(defaultParams);
         String city = params.get("city");
+        String date = params.get("date");
         // 覆盖用户提供的参数
         if (intentResult.getParameter("city") != null) {
             city = intentResult.getParameter("city");
+        }
+        if (intentResult.getParameter("date") != null) {
+            date = intentResult.getParameter("date");
         }
         // TODO 调用天气API
         // TODO context利用上，记得默认和覆盖
         WeatherService weatherService = new APIWetherService();
         String weather = weatherService.fetchWeather(city);
-        String result = "今天" + city + "天气是" + weather;
+        String result = date + city + "天气是" + weather;
         return result;
     }
 

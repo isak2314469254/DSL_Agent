@@ -21,7 +21,7 @@ public class DSLMap {
     public STATEHandler createHandlerForAction(String action, Map<String, String> defaultParams) {
         return switch (action) {
             case "FETCH_WEATHER" -> new WeatherHandler(defaultParams);
-            case "FETCH_NEWS" -> new NewsHandler();
+            case "FETCH_NEWS" -> new NewsHandler(defaultParams);
             case "INIT" -> new INITHandler();
             default -> null;
         };

@@ -9,11 +9,12 @@
   action: FETCH_WEATHER
   default_params:
     city: 上海
-    date: 今天
+    date: 昨天
 
 # 新闻业务
 - intent: ASK_NEWS
   action: FETCH_NEWS
   default_params:
     category: 时政
+    date: 今天
 

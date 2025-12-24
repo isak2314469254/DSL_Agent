@@ -23,6 +23,7 @@ public class LLMClient {
                 + "intent项一定得存在，city或者其它项目如果用户未询问则不用返回"
                 + "如果用户询问了具体某地天气，则将city中的项目替换为指定项"
                 + "如果还有其它因素也如上列出，比如如果询问的是今天天气，就加入date: 今天"
+                + "还有比如新闻类别为 category: 时政"
                 + "只要是相关因素就列出，不要太死板";
 
         Map<String, Object> systemMsg = new HashMap<>();
