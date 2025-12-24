@@ -2,6 +2,7 @@ package com.DSL.util;
 
 import com.DSL.fsm.State;
 import com.DSL.fsm.handler.NewsHandler;
+import com.DSL.fsm.handler.INITHandler;
 import com.DSL.fsm.handler.STATEHandler;
 import com.DSL.fsm.handler.WeatherHandler;
 
@@ -12,6 +13,7 @@ public class DSLMap {
         return switch (intent) {
             case "FETCH_WEATHER" -> State.FETCH_WEATHER;
             case "FETCH_NEWS" -> State.FETCH_NEWS;
+            case "INIT" -> State.INIT;
             default -> State.ERROR;
         };
     }
@@ -20,6 +22,7 @@ public class DSLMap {
         return switch (action) {
             case "FETCH_WEATHER" -> new WeatherHandler(defaultParams);
             case "FETCH_NEWS" -> new NewsHandler();
+            case "INIT" -> new INITHandler();
             default -> null;
         };
     }

@@ -1,3 +1,9 @@
+# 初始状态
+- intent: PROGRAM_START
+  action: INIT
+  default_params:
+    memory: 100
+
 # 天气业务
 - intent: ASK_WEATHER
   action: FETCH_WEATHER

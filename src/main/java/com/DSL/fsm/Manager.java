@@ -1,8 +1,6 @@
 package com.DSL.fsm;
 
-import com.DSL.fsm.handler.STARTHandler;
 import com.DSL.fsm.handler.STATEHandler;
-import com.DSL.fsm.handler.WeatherHandler;
 import com.DSL.nlu.IntentResult;
 
 import java.util.HashMap;
@@ -16,14 +14,22 @@ import java.util.Map;
 public class Manager {
 
     private State currentState;
-    private final Map<State, STATEHandler> handlers = new HashMap<>();
+    private final Map<State, STATEHandler> handlers;
 
+    // todo 异常未处理
+    public Manager(Map<State, STATEHandler> handlers){
+
+            this.currentState = State.INIT;
+            this.handlers = handlers;
+            // Handlers不再进行硬编码，这一块交给DSL
+            // DSL注入不再放在Manager中
+
+    }
+
+    // 这个构造器只是为了DEBUG
     public Manager(){
-        this.currentState = State.START;
-        // 不再进行硬编码，这一块交给DSL
-//        handlers.put(State.START, new STARTHandler());
-//        handlers.put(State.FETCH_WEATHER, new WeatherHandler());
-//        handlers.put(State.ERROR, (intent, context) -> "系统状态异常");
+        this.currentState = State.INIT;
+        this.handlers = new HashMap<>();
     }
 
     // 用于注入测试桩
@@ -32,45 +38,59 @@ public class Manager {
     }
 
     public String handle(IntentResult intentResult, Context context){
-        STATEHandler handler = handlers.get(currentState);
+        if(currentState != State.IDLE)
+            return "系统未就绪，请稍后再试";
 
-        if(handler == null){
-            currentState = State.START;
-            return "系统状态异常，已重置。";
+        // 判断下一状态
+        State next = nextState(currentState, intentResult);
+
+        // 如果下一状态仍是IDLE，说明遇到了无法处理的意图
+        if(next == State.IDLE)
+            return "无法处理您的请求，请重新输入。";
+
+        // 执行业务
+        STATEHandler handler = handlers.get(next);
+        if(handler == null) {
+            currentState = State.IDLE;
+            return "该业务不存在";
         }
 
-        String response = handler.handle(intentResult, context);
-        currentState = nextState(currentState, intentResult);
+        currentState = next;
+        String reply = handler.handle(intentResult, context);
 
-        return response;
+        // 业务结束，返回 IDLE
+        currentState = State.IDLE;
+        return reply;
     }
 
     private State nextState(State current, IntentResult intent){
-        switch (current) {
-            case START:
-                if ("ASK_WEATHER".equals(intent.getIntent())) {
+        if (current == State.IDLE){
+            switch (intent.getIntent()){
+                case "ASK_WEATHER":
                     return State.FETCH_WEATHER;
-                }
-                else if ("ASK_NEWS".equals(intent.getIntent())) {
+                case "ASK_NEWS":
                     return State.FETCH_NEWS;
-                }
-                else {
-                    return State.START;
-                }
-
-            case FETCH_WEATHER:
-                return State.START;
-
-            case FETCH_NEWS:
-                return State.START;
-
-            default:
-                return State.ERROR;
+                default:
+                    return State.IDLE;
+            }
         }
+        return State.ERROR;
     }
 
     // 请求当前状态
     public State getCurrentState() {
         return currentState;
+    }
+
+    // 初始化
+    public String init(Context context){
+        STATEHandler initHandler = handlers.get(State.INIT);
+        if(initHandler != null){
+            String reply = initHandler.handle(null, context);
+            currentState = State.IDLE;
+            return reply;
+        }
+        currentState = State.IDLE;
+        return "初始化似乎未正确进行";
     }
 }

@@ -19,7 +19,7 @@ public class DSLLoader_TEST {
     public void test() throws Exception {
         Map<State, STATEHandler> handlers;
         Manager manager = new Manager();
-        DSLLoader loader = new DSLLoader(manager);
+        DSLLoader loader = new DSLLoader();
 
         // 第二次测试，测试是否文件没读到
         String filePath = "src/test/resources/DSL_TEST.yml";

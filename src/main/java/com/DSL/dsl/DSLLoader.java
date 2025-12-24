@@ -1,6 +1,5 @@
 package com.DSL.dsl;
 
-import com.DSL.fsm.Manager;
 import com.DSL.fsm.State;
 import com.DSL.fsm.handler.STATEHandler;
 import com.DSL.util.DSLParseValue;
@@ -16,11 +15,6 @@ import java.util.Map;
 
 public class DSLLoader {
 
-    private final Manager manager;
-
-    public DSLLoader(Manager manager) {
-        this.manager = manager;
-    }
 
     /**
      * 根据DSL文件构建handler表以及默认参数

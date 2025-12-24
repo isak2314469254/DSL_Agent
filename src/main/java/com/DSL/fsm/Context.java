@@ -10,9 +10,7 @@ import java.util.Map;
 public class Context {
 
     // 构造器，此处默认城市为北京
-    public Context() {
-        parameters.put("city", "北京");
-    }
+
 
     // 之前输入的意图相关参数,不是指本次的
     private Map<String, String> parameters = new HashMap<>();

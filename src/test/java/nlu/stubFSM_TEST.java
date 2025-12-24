@@ -13,7 +13,7 @@ public class stubFSM_TEST {
     public void FSMtest() {
         Manager fsm = new Manager();
 
-        fsm.register(State.START, new stubSTATEHandler("START->OK!"));
+        fsm.register(State.INIT, new stubSTATEHandler("INIT->OK!"));
         fsm.register(State.FETCH_WEATHER, new stubSTATEHandler("FETCH_WEATHER->OK!"));
         fsm.register(State.FETCH_NEWS, new stubSTATEHandler("FETCH_NEWS->OK!"));
 
@@ -30,6 +30,6 @@ public class stubFSM_TEST {
         String reply2 = fsm.handle(intent2, context);
 
         assertEquals("FETCH_WEATHER->OK!", reply2);
-        assertEquals(State.START, fsm.getCurrentState());
+        assertEquals(State.IDLE, fsm.getCurrentState());
     }
 }
