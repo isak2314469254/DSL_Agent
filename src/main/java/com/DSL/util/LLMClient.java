@@ -28,7 +28,7 @@ public class LLMClient {
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(new URI("https://api.deepseek.com"))
                 .header("Content-Type", "application/json")
-                .header("Authorization", "Bearer sk-86e1f411b068455db6e9e85f0a0519f7")
+                .header("Authorization", "Bearer sk-737e48bf07c54689bb77d5929d56f3dc")
                 .POST(HttpRequest.BodyPublishers.ofString("{\"prompt\":\"" + finalPrompt + "\"}"))
                 .build();
 
