@@ -8,14 +8,14 @@ import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
 
-public class stubFSM_TEST {
+public class StubFSM_TEST {
     @Test
     public void FSMtest() {
         Manager fsm = new Manager();
 
-        fsm.register(State.INIT, new stubSTATEHandler("INIT->OK!"));
-        fsm.register(State.FETCH_WEATHER, new stubSTATEHandler("FETCH_WEATHER->OK!"));
-        fsm.register(State.FETCH_NEWS, new stubSTATEHandler("FETCH_NEWS->OK!"));
+        fsm.register(State.INIT, new StubSTATEHandler("INIT->OK!"));
+        fsm.register(State.FETCH_WEATHER, new StubSTATEHandler("FETCH_WEATHER->OK!"));
+        fsm.register(State.FETCH_NEWS, new StubSTATEHandler("FETCH_NEWS->OK!"));
 
         // 从START开始处理一个天气意图
         IntentResult intent = new IntentResult("ASK_WEATHER");

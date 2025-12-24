@@ -15,6 +15,6 @@
 - intent: ASK_NEWS
   action: FETCH_NEWS
   default_params:
-    category: 时政
+    category: 娱乐
     date: 今天
 

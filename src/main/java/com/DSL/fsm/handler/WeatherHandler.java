@@ -2,14 +2,13 @@ package com.DSL.fsm.handler;
 
 import com.DSL.fsm.Context;
 import com.DSL.nlu.IntentResult;
-import com.DSL.service.APIWetherService;
+import com.DSL.service.APIWeatherService;
 import com.DSL.service.WeatherService;
 
 import java.util.HashMap;
 import java.util.Map;
 
 public class WeatherHandler implements STATEHandler{
-
 
     // 之后可以扩充变量，包括日期之类的
     private final Map<String,String> defaultParams;
@@ -18,6 +17,7 @@ public class WeatherHandler implements STATEHandler{
         this.defaultParams = new HashMap<>(defaultParams);
 
     }
+
     public Map<String,String> getDefaultParams(){
         return defaultParams;
     }
@@ -37,7 +37,7 @@ public class WeatherHandler implements STATEHandler{
         }
         // TODO 调用天气API
         // TODO context利用上，记得默认和覆盖
-        WeatherService weatherService = new APIWetherService();
+        WeatherService weatherService = new APIWeatherService();
         String weather = weatherService.fetchWeather(city);
         String result = date + city + "天气是" + weather;
         return result;

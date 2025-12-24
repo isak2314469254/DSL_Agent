@@ -6,7 +6,7 @@ import com.DSL.nlu.NLU;
 /**
  * 一个对应LLMNLU的测试桩
  */
-public class stubNLU implements NLU {
+public class StubNLU implements NLU {
     @Override
     public IntentResult parseIntent(String userInput){
         if (userInput.contains("天气")) {

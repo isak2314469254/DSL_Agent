@@ -2,6 +2,8 @@ package com.DSL.fsm.handler;
 
 import com.DSL.fsm.Context;
 import com.DSL.nlu.IntentResult;
+import com.DSL.service.CrawlerNewsService;
+import com.DSL.service.NewsService;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -31,7 +33,10 @@ public class NewsHandler implements STATEHandler{
             date = intentResult.getParameter("date");
         }
 
-        String result = date+ "有以下" + category + "新闻：" + "我是大萝卜";
+
+        NewsService newsService = new CrawlerNewsService();
+        String news = newsService.getNews(category);
+        String result = date+ "有以下" + category + "新闻：\n" + news;
         return result;
     }
 }
