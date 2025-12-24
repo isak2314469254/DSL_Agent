@@ -1,4 +1,5 @@
 package com.DSL.nlu;
+import com.DSL.util.NLUResponseParser;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.DSL.util.LLMClient;
 
@@ -21,11 +22,11 @@ public class LLMNLU implements NLU{
     }
 
     private IntentResult callLLMApi(String userInput) throws NLUException{
+
         // todo: 调用大模型，返回固定格式的json
         try {
             String originalJson = LLMClient.callAPI(userInput);
-            ObjectMapper mapper = new ObjectMapper();
-            IntentResult result = mapper.readValue(originalJson, IntentResult.class);
+            IntentResult result = NLUResponseParser.parseIntentResult(originalJson);
             return result;
         }
         catch (Exception e){
