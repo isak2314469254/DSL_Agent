@@ -16,7 +16,6 @@ public class Manager {
     private State currentState;
     private final Map<State, STATEHandler> handlers;
 
-    // todo 异常未处理
     public Manager(Map<State, STATEHandler> handlers){
 
             this.currentState = State.INIT;

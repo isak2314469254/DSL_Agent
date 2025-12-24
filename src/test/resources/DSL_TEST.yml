@@ -8,7 +8,7 @@
 - intent: ASK_WEATHER
   action: FETCH_WEATHER
   default_params:
-    city: 北京
+    city: 上海
     date: today
 
 # 新闻业务

@@ -1,11 +1,19 @@
+# 初始状态
+- intent: PROGRAM_START
+  action: INIT
+  default_params:
+    memory: 100
+
 # 天气业务
 - intent: ASK_WEATHER
   action: FETCH_WEATHER
   default_params:
-    city: 北京
+    city: 上海
+    date: 今天
 
 # 新闻业务
 - intent: ASK_NEWS
   action: FETCH_NEWS
   default_params:
     category: 时政
+

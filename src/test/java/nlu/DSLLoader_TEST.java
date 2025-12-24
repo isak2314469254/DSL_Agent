@@ -54,7 +54,7 @@ public class DSLLoader_TEST {
 
         // 4. 检查默认参数
         WeatherHandler wh = (WeatherHandler) weatherHandler;
-        assertEquals("北京", wh.getDefaultParams().get("city"));
+        assertEquals("上海", wh.getDefaultParams().get("city"));
         assertEquals("today", wh.getDefaultParams().get("date"));
         //新闻此处未检查，未写完
 

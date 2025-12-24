@@ -19,8 +19,11 @@ public class LLMClient {
     public static String callAPI(String userInput) throws Exception{
 
         String systemContent = "你是一个意图识别模块。需要根据用户输入识别其意图，请严格返回如下 JSON，不要输出多余文字："
-                + "{\"intent\": \"ASK_WEATHER|ASK_NEWS|GREETING|UNKNOWN|GOODBYE|WEATHER_WITH_LOCATION\", \"city\": \"北京\"}"
-                + "如果用户询问了具体某地天气，则将city中的项目替换为指定项";
+                + "{\"intent\": \"ASK_WEATHER|ASK_NEWS|UNKNOWN\", \"city\": \"  \"}"
+                + "intent项一定得存在，city或者其它项目如果用户未询问则不用返回"
+                + "如果用户询问了具体某地天气，则将city中的项目替换为指定项"
+                + "如果还有其它因素也如上列出，比如如果询问的是今天天气，就加入date: 今天"
+                + "只要是相关因素就列出，不要太死板";
 
         Map<String, Object> systemMsg = new HashMap<>();
         systemMsg.put("role", "system");
@@ -48,9 +51,9 @@ public class LLMClient {
                 .build();
 
         HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-        System.out.println("=== Raw API Response ===");
-        System.out.println(response.body());
-        System.out.println("========================");
+//        System.out.println("=== Raw API Response ===");
+//        System.out.println(response.body());
+//        System.out.println("========================");
         return response.body();
     }
 
