@@ -23,6 +23,7 @@ public class Main {
 
         // 构建Manager
         Manager manager = new Manager(handlers);
+        manager.printState();
 
         // 进行初始化
         manager.init(context);
@@ -43,9 +44,11 @@ public class Main {
 
             // NLU进行解析
             IntentResult intent = nlu.parseIntent(input);
+            intent.printIntentResult();
 
             // FSM进行状态转移
             String response = manager.handle(intent, context);
+            manager.printState();
 
             // 输出结果
             if(response != null && !response.isEmpty()){

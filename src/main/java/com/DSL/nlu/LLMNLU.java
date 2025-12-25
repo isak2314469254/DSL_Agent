@@ -23,7 +23,7 @@ public class LLMNLU implements NLU{
 
     private IntentResult callLLMApi(String userInput) throws NLUException{
 
-        // todo: 调用大模型，返回固定格式的json
+        // 调用大模型，返回固定格式的json
         try {
             String originalJson = LLMClient.callAPI(userInput);
             IntentResult result = NLUResponseParser.parseIntentResult(originalJson);

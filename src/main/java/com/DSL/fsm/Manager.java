@@ -92,4 +92,10 @@ public class Manager {
         currentState = State.IDLE;
         return "初始化似乎未正确进行";
     }
+
+    // 打印Manager状态与handlers
+    public void printState(){
+        System.out.println("Current State: " + currentState.toString());
+        System.out.println("Handlers: " + handlers.toString());
+    }
 }

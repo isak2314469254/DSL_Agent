@@ -28,4 +28,10 @@ public class IntentResult {
     public Map<String, String> getParameters() {
         return parameters;
     }
+
+    // 打印intent与参数
+    public void printIntentResult() {
+        System.out.println("Intent: " + intent);
+        System.out.println("Parameters: " + parameters);
+    }
 }

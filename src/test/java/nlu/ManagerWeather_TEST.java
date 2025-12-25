@@ -26,11 +26,9 @@ public class ManagerWeather_TEST {
         Map<State, STATEHandler> handlers = dslLoader.buildHandlers(FILE_PATH);
         Manager manager = new Manager(handlers);
 
-
         // 先初始化
         String first = manager.init(context);
         String reply = manager.handle(intentResult, context);
-
 
         // 检查默认参数是否生效
         assertTrue(reply.contains("北京"));
